@@ -2,15 +2,15 @@
 
 ## What it does
 
-`.github/workflows/scan.yml` runs only on `workflow_dispatch`: Actions → scan → Run workflow, or `gh workflow run scan.yml -R <owner>/re-finance-scanner`. One job builds and runs the Go scanner (`go run .`), commits `docs/jobs.json` and `state/seen.json` if they changed, and deploys `docs/` to GitHub Pages. A `concurrency` group queues overlapping runs.
+`.github/workflows/scan.yml` runs on `workflow_dispatch`. An external cron (cron-job.org) calls the dispatch API every 15 minutes with a fine-grained token limited to this repo (Actions read and write). Manual runs still work: Actions → scan → Run workflow, or `gh workflow run scan.yml -R <owner>/re-finance-scanner`. One job builds and runs the Go scanner (`go run .`), commits `docs/jobs.json` and `state/seen.json` if they changed, and deploys `docs/` to GitHub Pages. A `concurrency` group queues overlapping runs.
 
-## Why manual
+## Why an external trigger
 
-The user asked for manual scans only. That also shapes Workday fetching: a run can come days or weeks after the last one, so Workday searches every open role instead of only the last two days (see [sources.md](sources.md)).
+In job-scanner, GitHub's `schedule:` cron fired rarely in a new repo, so the workflow has no `schedule:` and relies on cron-job.org. Adding both would double the runs. The token lives only in cron-job.org and expires; when scans stop, check it first.
 
-## Adding a schedule later
+## Effect on fetching
 
-Add a `schedule:` cron to the workflow. In job-scanner, GitHub's scheduler fired rarely in a new repo, so an external trigger (cron-job.org calling the `workflow_dispatch` API with a fine-grained token limited to this repo) was the reliable option. If runs become frequent, consider switching Workday back to reading only recent postings, as job-scanner does.
+Scans started out manual and could be weeks apart, so Workday searched every open role. With runs every 15 minutes, Workday reads only postings from the last two days (see [sources.md](sources.md)). If the trigger stops for more than two days, Workday roles posted in the gap are missed unless a later edit bumps them back to the top.
 
 ## Other notes
 

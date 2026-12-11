@@ -1,7 +1,7 @@
 name: scan
 
 on:
-  # manual runs only, Actions → scan → Run workflow
+  # cron-job.org dispatches every 15 minutes, manual runs via Actions → scan → Run workflow
   workflow_dispatch:
 
 permissions:

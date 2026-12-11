@@ -164,7 +164,7 @@ func ashby(ctx context.Context, s Source) ([]raw, error) {
 	return out, nil
 }
 
-// workday searches each keyword and pages through every result, manual runs need open roles of any age, not just new ones
+// workday has no date filter, so read postings from the last few days off the listing, scans run every 15 minutes
 func workday(ctx context.Context, s Source, fc fetchCtx) ([]raw, error) {
 	base := fmt.Sprintf("https://%s/wday/cxs/%s/%s", s.Host, s.Tenant, s.Site)
 	const pageSize, maxPages = 20, 25
@@ -183,43 +183,68 @@ func workday(ctx context.Context, s Source, fc fetchCtx) ([]raw, error) {
 		err := postJSON(ctx, base+"/jobs", map[string]any{"appliedFacets": map[string]any{}, "limit": pageSize, "offset": off, "searchText": q}, &p)
 		return p, err
 	}
-	collect := func(p page, err error) {
+	// keep recent and undated postings, report whether the page reached older ones
+	collect := func(p page, err error) (older bool) {
 		mu.Lock()
 		defer mu.Unlock()
 		if err != nil {
 			if firstErr == nil {
 				firstErr = err
 			}
-			return
+			return true
 		}
 		for _, j := range p.JobPostings {
-			byPath[j.ExternalPath] = j
+			if postedAge(j.PostedOn) <= workdayMaxAge {
+				byPath[j.ExternalPath] = j
+			} else {
+				older = true
+			}
 		}
+		return older || len(p.JobPostings) == 0
 	}
-	for _, q := range workdaySearches {
-		wg.Add(1)
-		go func(q string) {
-			defer wg.Done()
-			// only the first page reports the total
-			first, err := search(q, 0)
-			collect(first, err)
+
+	// only the first page reports the total
+	first, err := search("", 0)
+	if err != nil {
+		return nil, err
+	}
+	if newestFirst(first.JobPostings) {
+		// newest first, stop at the first page that reaches older postings
+		for off, p := 0, first; !collect(p, nil); {
+			if off += pageSize; off >= first.Total || off >= pageSize*maxPages {
+				break
+			}
+			p, err = search("", off)
 			if err != nil {
-				return
+				return nil, err
 			}
-			var pw sync.WaitGroup
-			for off := pageSize; off < first.Total && off < pageSize*maxPages; off += pageSize {
-				pw.Add(1)
-				go func(off int) {
-					defer pw.Done()
-					collect(search(q, off))
-				}(off)
-			}
-			pw.Wait()
-		}(q)
-	}
-	wg.Wait()
-	if len(byPath) == 0 && firstErr != nil {
-		return nil, firstErr
+		}
+	} else {
+		// some tenants list in no date order, so search keywords and read every result page instead of the whole board
+		for _, q := range workdaySearches {
+			wg.Add(1)
+			go func(q string) {
+				defer wg.Done()
+				first, err := search(q, 0)
+				collect(first, err)
+				if err != nil {
+					return
+				}
+				var pw sync.WaitGroup
+				for off := pageSize; off < first.Total && off < pageSize*maxPages; off += pageSize {
+					pw.Add(1)
+					go func(off int) {
+						defer pw.Done()
+						collect(search(q, off))
+					}(off)
+				}
+				pw.Wait()
+			}(q)
+		}
+		wg.Wait()
+		if len(byPath) == 0 && firstErr != nil {
+			return nil, firstErr
+		}
 	}
 	postings := make([]wdPosting, 0, len(byPath))
 	for _, p := range byPath {
@@ -292,6 +317,9 @@ func workday(ctx context.Context, s Source, fc fetchCtx) ([]raw, error) {
 	wg.Wait()
 	return out, nil
 }
+
+// workday postings older than this many days are skipped, a margin over the 15 minute schedule for missed runs
+const workdayMaxAge = 2
 
 var daysAgoRe = regexp.MustCompile(`^Posted (\d+)\+? Days Ago$`)
 

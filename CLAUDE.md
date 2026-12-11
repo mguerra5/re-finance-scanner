@@ -1,6 +1,6 @@
 # re-finance-scanner
 
-A Go program that scans company job boards for new grad real estate finance roles in 12 US metros and publishes the list to GitHub Pages. Scans run manually through a GitHub Actions workflow in a public repo. It is a sibling of job-scanner (new grad mechanical roles) and shares its engine; only `filter.go`, the Workday fetcher and the docs differ.
+A Go program that scans company job boards for new grad real estate finance roles in 12 US metros and publishes the list to GitHub Pages. Scans run every 15 minutes through a GitHub Actions workflow in a public repo, dispatched by an external cron. It is a sibling of job-scanner (new grad mechanical roles) and shares its engine; only `filter.go`, the Workday fetcher and the docs differ.
 
 - Live page: https://mguerra5.github.io/re-finance-scanner/
 - Repo: https://github.com/mguerra5/re-finance-scanner
@@ -76,6 +76,6 @@ The repo and page are public.
 - **Workday rate-limits bursts.** All tenants share one limiter. Don't probe many Workday URLs in parallel; find real site URLs by web search and verify one at a time with a few seconds between requests.
 - **Add a test case for every real posting or location the filters got wrong** before fixing the regex.
 - **Overfiltering is as real as underfiltering.** When tightening a rule, audit what it rejects across all in-region postings.
-- **Scans are manual** (no cron); see `design/scheduling.md`.
+- **Scans run every 15 minutes** via cron-job.org calling `workflow_dispatch`, not a `schedule:` in the workflow; see `design/scheduling.md`. Workday reads only the last two days of postings.
 - **Only explicit new grad roles count.** The user stressed this; don't loosen the new grad requirement without asking.
 - `docs/status.json` is deployed but gitignored on purpose.
