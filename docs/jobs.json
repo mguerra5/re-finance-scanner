@@ -1,26 +1,43 @@
 {
  "jobs": [
   {
-   "id": "wd:truist:R0121561",
-   "company": "Truist",
-   "title": "CRE Associate I",
-   "location": "New York, NY; Boston MA - 100 High Street",
+   "id": "wd:colliers:JR18938",
+   "company": "Colliers",
+   "title": "Junior Financial Analyst",
+   "location": "Irvine, California, United States of America",
    "metros": [
-    "Boston",
-    "New York"
+    "Los Angeles"
    ],
-   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/New-York-NY/Commercial-Real-Estate-Banker-I_R0121561",
-   "posted": "2026-12-09T00:00:00Z",
+   "url": "https://colliers.wd3.myworkdayjobs.com/Colliers-External-Career-Site/job/Irvine-California-United-States-of-America/Junior-Financial-Analyst_JR18938",
+   "posted": "2026-12-10T00:00:00Z",
    "posted_date_only": true,
    "tags": [
     "New grad"
    ],
-   "source": "Truist",
-   "first_seen": "2026-12-11T06:57:11Z"
+   "source": "Colliers",
+   "first_seen": "2026-12-11T07:51:11Z"
+  },
+  {
+   "id": "wd:tiaa:R261000060-1",
+   "company": "Nuveen",
+   "title": "Analyst, Capital Markets",
+   "location": "New York, NY, USA",
+   "metros": [
+    "New York"
+   ],
+   "url": "https://tiaa.wd1.myworkdayjobs.com/Search/job/New-York-NY-USA/Analyst--Capital-Markets_R261000060-1",
+   "posted": "2026-12-09T00:00:00Z",
+   "posted_date_only": true,
+   "tags": [
+    "New grad",
+    "Capital markets"
+   ],
+   "source": "Nuveen",
+   "first_seen": "2026-12-11T07:51:11Z"
   },
   {
    "id": "wd:jll:REQ542619",
-   "company": "JLL",
+   "company": "LaSalle",
    "title": "Analyst",
    "location": "New York, NY",
    "metros": [
@@ -32,7 +49,7 @@
    "tags": [
     "New grad"
    ],
-   "source": "JLL",
+   "source": "LaSalle",
    "first_seen": "2026-12-11T06:57:11Z"
   },
   {
@@ -70,6 +87,23 @@
    ],
    "source": "Cushman \u0026 Wakefield",
    "first_seen": "2026-12-11T06:57:11Z"
+  },
+  {
+   "id": "gh:prometheusrealestategroup:8041923003",
+   "company": "Prometheus Real Estate Group",
+   "title": "Asset Management Analyst",
+   "location": "San Mateo, California, United States; Home Office",
+   "metros": [
+    "Bay Area"
+   ],
+   "url": "https://job-boards.greenhouse.io/prometheusrealestategroup/jobs/8041923003",
+   "posted": "2026-10-23T15:08:35Z",
+   "tags": [
+    "New grad",
+    "Asset management"
+   ],
+   "source": "Prometheus Real Estate Group",
+   "first_seen": "2026-12-11T07:51:11Z"
   }
  ]
 }
