@@ -1,0 +1,75 @@
+{
+ "jobs": [
+  {
+   "id": "wd:truist:R0121561",
+   "company": "Truist",
+   "title": "CRE Associate I",
+   "location": "New York, NY; Boston MA - 100 High Street",
+   "metros": [
+    "Boston",
+    "New York"
+   ],
+   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/New-York-NY/Commercial-Real-Estate-Banker-I_R0121561",
+   "posted": "2026-12-09T00:00:00Z",
+   "posted_date_only": true,
+   "tags": [
+    "New grad"
+   ],
+   "source": "Truist",
+   "first_seen": "2026-12-11T06:57:11Z"
+  },
+  {
+   "id": "wd:jll:REQ542619",
+   "company": "JLL",
+   "title": "Analyst",
+   "location": "New York, NY",
+   "metros": [
+    "New York"
+   ],
+   "url": "https://jll.wd1.myworkdayjobs.com/jllcareers/job/New-York-NY/Analyst_REQ542619",
+   "posted": "2026-12-09T00:00:00Z",
+   "posted_date_only": true,
+   "tags": [
+    "New grad"
+   ],
+   "source": "JLL",
+   "first_seen": "2026-12-11T06:57:11Z"
+  },
+  {
+   "id": "wd:aresmgmt:R7796",
+   "company": "Ares",
+   "title": "Analyst, Real Estate Acquisitions (Self Storage)",
+   "location": "Redondo Beach, CA",
+   "metros": [
+    "Los Angeles"
+   ],
+   "url": "https://aresmgmt.wd1.myworkdayjobs.com/External/job/Redondo-Beach-CA/Analyst--Real-Estate-Acquisitions--Self-Storage-_R7796",
+   "posted": "2026-12-04T00:00:00Z",
+   "posted_date_only": true,
+   "tags": [
+    "New grad",
+    "Acquisitions"
+   ],
+   "source": "Ares",
+   "first_seen": "2026-12-11T06:57:11Z"
+  },
+  {
+   "id": "wd:cw:R344198",
+   "company": "Cushman \u0026 Wakefield",
+   "title": "Financial Analyst, Capital Markets",
+   "location": "Baltimore, Maryland, USA",
+   "metros": [
+    "Washington DC"
+   ],
+   "url": "https://cw.wd1.myworkdayjobs.com/External/job/Baltimore-Maryland-USA/Financial-Analyst--Capital-Markets_R344198",
+   "posted": "2026-11-25T00:00:00Z",
+   "posted_date_only": true,
+   "tags": [
+    "New grad",
+    "Capital markets"
+   ],
+   "source": "Cushman \u0026 Wakefield",
+   "first_seen": "2026-12-11T06:57:11Z"
+  }
+ ]
+}
