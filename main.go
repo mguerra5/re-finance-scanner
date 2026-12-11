@@ -65,7 +65,7 @@ func main() {
 		known[j.ID] = j
 	}
 	// bump filterVersion whenever classify or metros change so cached decisions get redone
-	const filterVersion = 7
+	const filterVersion = 8
 	rejected := toSet(state.Rejected)
 	cached := known
 	if state.FilterVersion != filterVersion {

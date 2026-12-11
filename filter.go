@@ -33,6 +33,8 @@ var (
 	reDescRe = regexp.MustCompile(`(?i)\b(real estate|commercial real estate|cre|multifamily|cap rate|noi|net operating income|` +
 		`argus|rent roll|reits?|leasing|dispositions|acquisitions|properties|single family rental|industrial assets|` +
 		`office assets|retail assets|hospitality|development pipeline|cmbs|bridge loans?|construction loans?)\b`)
+	// corporate m&a, not real estate acquisitions
+	mergersRe = regexp.MustCompile(`(?i)mergers,? (?:and|&) acquisitions`)
 	// real estate jobs that aren't finance
 	notFinanceRe = regexp.MustCompile(`(?i)\b(leasing (?:agent|consultant|specialist|professional)|property manager|` +
 		`community manager|assistant manager|site manager|maintenance|technician|superintendent|porter|concierge|` +
@@ -48,7 +50,9 @@ var (
 	seasonalRe = regexp.MustCompile(`(?i)(winter|spring|summer|fall)\s*'?(20)?\d\d`)
 	// explicit new grad wording, the scanner requires one of these
 	newGradTitleRe = regexp.MustCompile(`(?i)new grad|graduate|entry[- ]level|early career|campus|university|` +
-		`analyst program|rotational|\b20(?:26|27)\b|\b(?:analyst|underwriter|associate) (?:i|1)\b|junior|\bjr\.?\b`)
+		`analyst program|rotational|\b20(?:26|27)\b`)
+	// level one and junior titles count as new grad but still face the experience check, associate i is not here
+	juniorTitleRe = regexp.MustCompile(`(?i)\b(?:analyst|underwriter) (?:i|1)\b|junior|\bjr\.?\b`)
 	newGradDescRe = regexp.MustCompile(`(?i)new grads?\b|new college grad|recent (?:college |university )?grad(?:uate)?s?|` +
 		`class of 20(?:26|27)|graduat\w* (?:in |by |between )?(?:\w+ )?20(?:26|27)|20(?:26|27) (?:college |university )?grad|` +
 		`entry[- ]level|early career|` +
@@ -94,7 +98,7 @@ func classify(title, desc string) ([]string, bool) {
 		return nil, false
 	}
 	entryTitle := newGradTitleRe.MatchString(title)
-	if !entryTitle && !newGradDescRe.MatchString(desc) {
+	if !entryTitle && !juniorTitleRe.MatchString(title) && !newGradDescRe.MatchString(desc) {
 		return nil, false
 	}
 	if !entryTitle && (requiredYears(desc) >= 2 || seniorRoleRe.MatchString(desc) || seniorSignalRe.MatchString(desc)) {
@@ -123,7 +127,7 @@ func titleExcluded(title string) bool {
 // reDescTerms counts distinct real estate terms in a description
 func reDescTerms(desc string) int {
 	seen := map[string]bool{}
-	for _, m := range reDescRe.FindAllString(strings.ToLower(desc), -1) {
+	for _, m := range reDescRe.FindAllString(mergersRe.ReplaceAllString(strings.ToLower(desc), ""), -1) {
 		seen[m] = true
 	}
 	return len(seen)

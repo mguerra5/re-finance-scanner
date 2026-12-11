@@ -101,7 +101,27 @@ func TestClassify(t *testing.T) {
 		{"Rotational Project Associate (Build-to-Rent & Multifamily)", re, false, ""},
 		{"Junior Property Operations Associate", re, false, ""},
 		{"Growth Strategy Analyst, Future Platforms | Housing", re + " Entry level.", false, ""},
-		{"CRE Associate I", "", true, ""},
+		// truist R0121561, associate i is a level not a new grad signal and the posting wants 3 to 5 years
+		{"CRE Associate I", re + " Minimum three (3), preferred five (5) years of related experience, preferably all in Commercial Real Estate Banking.", false, ""},
+		{"CRE Associate I", "", false, ""},
+		// houlihan lokey R3792, corporate valuation, mergers and acquisitions is not real estate acquisitions
+		{"2027 Financial Analyst, Corporate Valuation Advisory Services, Complex Securities - Multiple Locations",
+			"Houlihan Lokey provides solutions across mergers and acquisitions, capital solutions and financial restructuring. Industries include Real Estate, Lodging and Leisure.", false, ""},
+		{"2027 Financial Analyst", "Supports real estate acquisitions and dispositions for our multifamily funds.", true, ""},
+		{"CRE Associate I", re + " 0-2 years of experience in commercial real estate.", true, ""},
+		{"Real Estate Associate 1", re + " Open to recent graduates.", true, ""},
+		{"Real Estate Associate - Campus Hire", re + " 0-2 years of experience.", true, ""},
+		{"Real Estate Analyst, New Grad 2027", re + " Minimum of 3 years preferred for lateral hires.", true, ""},
+		// level numerals and junior still need the experience check
+		{"Underwriter I, Commercial Real Estate", re + " Minimum of 3 years of commercial underwriting experience.", false, ""},
+		{"Real Estate Analyst I", re + " 3+ years of real estate experience.", false, ""},
+		{"Real Estate Analyst I", re + " 0-2 years of experience.", true, ""},
+		{"Junior Real Estate Analyst", re + " At least 2 years of experience in acquisitions.", false, ""},
+		{"Junior Real Estate Analyst", re, true, ""},
+		// real postings that pass today
+		{"Analyst, Real Estate Acquisitions (Self Storage)", re + " Bachelor's degree. 0-2 years relevant experience, preferably in either real estate, commercial real estate brokerage, or asset management.", true, "Acquisitions"},
+		{"Financial Analyst, Capital Markets", re + " 0-2 years of financial analysis and modeling experience, Capital Markets and/or industrial experience.", true, "Capital markets"},
+		{"Analyst", re + " This is an entry level position. Entry level (0-3 years) in commercial real estate.", true, ""},
 	}
 	for _, c := range cases {
 		tags, ok := classify(c.title, c.desc)
